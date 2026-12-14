@@ -16,13 +16,13 @@
   <text x="202" y="98" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13" fill="#7c86a2">Stars earned</text>
   <text x="32" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#a78bfa">10</text>
   <text x="32" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13" fill="#7c86a2">Followers</text>
-  <text x="202" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#f9a8d4">437</text>
+  <text x="202" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#f9a8d4">440</text>
   <text x="202" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13" fill="#7c86a2">Contributions (1y)</text>
-  <g clip-path="url(#bar)"><rect x="400.0" y="64" width="101.0" height="10" fill="#f1e05a"/><rect x="501.0" y="64" width="90.6" height="10" fill="#dea584"/><rect x="591.6" y="64" width="58.9" height="10" fill="#00ADD8"/><rect x="650.5" y="64" width="41.1" height="10" fill="#3178c6"/><rect x="691.6" y="64" width="32.7" height="10" fill="#e34c26"/><rect x="724.3" y="64" width="103.7" height="10" fill="#4b5571"/></g>
+  <g clip-path="url(#bar)"><rect x="400.0" y="64" width="101.4" height="10" fill="#f1e05a"/><rect x="501.4" y="64" width="90.5" height="10" fill="#dea584"/><rect x="591.8" y="64" width="58.9" height="10" fill="#00ADD8"/><rect x="650.7" y="64" width="41.1" height="10" fill="#3178c6"/><rect x="691.8" y="64" width="32.7" height="10" fill="#e34c26"/><rect x="724.4" y="64" width="103.6" height="10" fill="#4b5571"/></g>
   <circle cx="405" cy="104" r="5" fill="#f1e05a"/>
-  <text x="416" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1e3">JavaScript <tspan fill="#7c86a2">23.6%</tspan></text>
+  <text x="416" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1e3">JavaScript <tspan fill="#7c86a2">23.7%</tspan></text>
   <circle cx="547.6666666666666" cy="104" r="5" fill="#dea584"/>
-  <text x="558.6666666666666" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1e3">Rust <tspan fill="#7c86a2">21.2%</tspan></text>
+  <text x="558.6666666666666" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1e3">Rust <tspan fill="#7c86a2">21.1%</tspan></text>
   <circle cx="690.3333333333333" cy="104" r="5" fill="#00ADD8"/>
   <text x="701.3333333333333" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1e3">Go <tspan fill="#7c86a2">13.8%</tspan></text>
   <circle cx="405" cy="134" r="5" fill="#3178c6"/>
