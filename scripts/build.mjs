@@ -1,10 +1,11 @@
 // Generates the self-hosted SVGs used by the profile README:
 //   assets/header.svg                 animated banner (no network needed)
 //   assets/cards/<repo>[.zh].svg      featured project cards
-//   assets/overview[.zh].svg          stats + language breakdown
+//   assets/overview[.zh].svg          stats
+//   assets/languages[.zh].svg         language breakdown
 // Usage: GITHUB_TOKEN=... node scripts/build.mjs   (token is required for GraphQL)
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,239 +16,298 @@ const ASSETS = join(ROOT, "assets");
 
 // Keep in sync with the card grid in README.md / README.en.md.
 const FEATURED = [
-  { group: "ai", repo: "FreeBuff2API", zh: "本地优先的 OpenAI / Anthropic 兼容 FreeBuff 网关，附 Windows 一键启动器。", en: "Local-first OpenAI & Anthropic compatible FreeBuff gateway with a one-click Windows launcher." },
-  { group: "ai", repo: "codex-longwatch", zh: "原生桌面守护程序，在过载、断线、重启和长时间等待中让 Codex 任务持续推进。", en: "Native desktop companion that keeps Codex tasks moving through overloads, disconnects and long waits." },
-  { group: "ai", repo: "CodexPanel", zh: "Codex 本地 Tauri 桌面控制面板，附远程浏览器桥接。", en: "Local Tauri control panel for Codex, with a remote browser bridge." },
-  { group: "ai", repo: "Codex-Desktop-Linux", zh: "全自动构建 Codex Desktop 的 Linux Debian 安装包。", en: "Automation-only builder for Codex Desktop Linux Debian packages." },
-  { group: "desktop", repo: "CF-BEST", zh: "Cloudflare 优选 IP 桌面工作台：扫描、测速、可用性验证与每日自动优选。", en: "Cloudflare IP desktop workbench: scan, speed-test, verify and auto-pick the best IPs daily." },
-  { group: "desktop", repo: "TDesign-GPUI", zh: "用 Rust 在 GPUI 上原生实现的 TDesign React PC 组件库。", en: "Native TDesign React PC components for GPUI, written in Rust." },
-  { group: "desktop", repo: "QoderDesign", zh: "零构建 UI 设计系统：设计令牌、9 套主题、30+ 组件、125 个图标。", en: "Zero-build UI design system: tokens, 9 themes, 30+ components and 125 icons." },
-  { group: "desktop", repo: "lightpaper", zh: "安全轻量的 Tauri 壁纸管理器，支持本地图库与可扩展图源。", en: "Secure, lightweight Tauri wallpaper manager with local libraries and extensible sources." },
-  { group: "device", repo: "FullCharge", zh: "Android 满电 / 目标电量提醒，支持通知、全屏提醒、夜间勿扰和自动更新。", en: "Android full-charge reminder with notifications, full-screen alerts, quiet hours and auto-update." },
-  { group: "device", repo: "Teambox", zh: "怪团建：可扩展的开源团建工具箱，首个功能是腾讯视频举手 +1 自动识别点击。", en: "Open-source team-building toolbox for Android; starts with auto-detecting raise-hand +1 taps." },
-  { group: "device", repo: "ClearFrame", zh: "优雅的 GNOME 透明度控制：Dock、顶栏与窗口。", en: "Elegant GNOME transparency controls for the Dock, top bar and windows." },
-  { group: "device", repo: "gnome-topline", zh: "紧凑、模块化的 GNOME 顶栏系统状态条。", en: "A compact, modular system status line for the GNOME top bar." },
-  { group: "web", repo: "DOUYIN_EMOJI", zh: "抖音表情批量下载。", en: "Bulk downloader for Douyin emoji stickers." },
-  { group: "web", repo: "Feishu_Downloader", zh: "一键把飞书文档离线保存到本地。", en: "Save Feishu (Lark) docs for offline use in one click." },
-  { group: "web", repo: "PixelSign", zh: "个性化签名生成工具。", en: "Generate personalised signature images." },
-  { group: "web", repo: "CozyDo", zh: "LINUX DO 论坛主题管理插件。", en: "Theme manager extension for the LINUX DO forum." },
+  {
+    repo: "FreeBuff2API", group: "ai", icon: "gateway",
+    zh: ["本地 FreeBuff 网关，兼容 OpenAI", "和 Anthropic，支持 Windows 一键启动"],
+    en: ["Local FreeBuff gateway for OpenAI and", "Anthropic, with a Windows launcher"],
+  },
+  {
+    repo: "codex-longwatch", group: "ai", icon: "pulse",
+    zh: ["守护长时间运行的 Codex 任务，", "过载、断线或重启后自动接续"],
+    en: ["Resume long Codex tasks after", "overloads, disconnects or restarts"],
+  },
+  {
+    repo: "CodexPanel", group: "ai", icon: "panel",
+    zh: ["基于 Tauri 的 Codex 桌面控制面板，", "支持从远程浏览器接入"],
+    en: ["Control Codex from a local Tauri app", "or a remote browser"],
+  },
+  {
+    repo: "Codex-Desktop-Linux", group: "ai", icon: "box",
+    zh: ["自动为 Codex 桌面应用构建", "Linux 上的 Debian 安装包"],
+    en: ["Automatically build Debian packages", "for the Codex desktop app"],
+  },
+  {
+    repo: "CF-BEST", group: "desktop", icon: "cloud",
+    zh: ["在桌面端测速、验证 Cloudflare IP，", "每天自动选出更快的地址"],
+    en: ["Test Cloudflare IPs on your desktop", "and pick the fastest ones daily"],
+  },
+  {
+    repo: "TDesign-GPUI", group: "desktop", icon: "tiles",
+    zh: ["用 Rust 和 GPUI 原生实现", "TDesign React 桌面组件库"],
+    en: ["Native Rust implementation of the", "TDesign React components for GPUI"],
+  },
+  {
+    repo: "QoderDesign", group: "desktop", icon: "layers",
+    zh: ["免构建 UI 设计系统，含设计令牌、", "9 套主题、30 多个组件和 125 个图标"],
+    en: ["Build-free UI kit with design tokens,", "9 themes, 30+ components and 125 icons"],
+  },
+  {
+    repo: "lightpaper", group: "desktop", icon: "landscape",
+    zh: ["安全轻量的 Tauri 壁纸管理器，", "支持本地图库和自定义壁纸来源"],
+    en: ["Lightweight Tauri wallpaper manager", "with local galleries and custom sources"],
+  },
+  {
+    repo: "FullCharge", group: "device", icon: "battery",
+    zh: ["Android 充电通知与全屏提醒，支持", "目标电量、夜间勿扰和自动更新"],
+    en: ["Android charge alerts, quiet hours,", "full-screen mode and auto-updates"],
+  },
+  {
+    repo: "Teambox", group: "device", icon: "group",
+    zh: ["开源团建工具箱「怪团建」，支持", "自动识别并点击腾讯视频的举手 +1"],
+    en: ["Team activity tools for Android with", "automatic +1 taps in Tencent Video"],
+  },
+  {
+    repo: "ClearFrame", group: "device", icon: "frames",
+    zh: ["单独调整 GNOME 桌面上 Dock、", "顶栏和窗口的透明度"],
+    en: ["Adjust the transparency of the GNOME", "dock, top bar and windows"],
+  },
+  {
+    repo: "gnome-topline", group: "device", icon: "status",
+    zh: ["把系统状态放进 GNOME 顶栏，", "按需组合要显示的模块"],
+    en: ["A compact, modular system monitor", "for the GNOME top bar"],
+  },
+  {
+    repo: "DOUYIN_EMOJI", group: "web", icon: "smile",
+    zh: ["批量下载抖音表情包"],
+    en: ["Download Douyin stickers in batches"],
+  },
+  {
+    repo: "Feishu_Downloader", group: "web", icon: "download",
+    zh: ["一键保存飞书文档，离线也能阅读"],
+    en: ["Save Feishu (Lark) documents in one", "click for offline reading"],
+  },
+  {
+    repo: "PixelSign", group: "web", icon: "pen",
+    zh: ["把个性签名做成图片"],
+    en: ["Turn a personal signature into an image"],
+  },
+  {
+    repo: "CozyDo", group: "web", icon: "palette",
+    zh: ["用浏览器扩展管理 LINUX DO 论坛主题"],
+    en: ["Manage themes for the LINUX DO forum", "with a browser extension"],
+  },
 ];
 
-const GROUP_ACCENT = { ai: "#ffd166", desktop: "#5eead4", device: "#a78bfa", web: "#f9a8d4" };
+// Colour pairs are tuned independently for paper and night backgrounds.
+const PALETTES = {
+  ai:      { light: "#92501d", dark: "#ffcf89", wash: "#f5ad58" },
+  desktop: { light: "#006969", dark: "#78e3dc", wash: "#38c5c9" },
+  device:  { light: "#6441aa", dark: "#c3adff", wash: "#a187f7" },
+  web:     { light: "#a03958", dark: "#ffacc0", wash: "#ef86a6" },
+};
 
-const SANS = `-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif`;
-const MONO = `'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,Menlo,monospace`;
+const ICONS = {
+  gateway: "M4 6h13m-4-4 4 4-4 4M20 18H7m4-4-4 4 4 4M3 11v3m18-4v3",
+  pulse: "M2 12h5l3-8 4 16 3-8h5M4.7 7A9 9 0 0 1 18 5m1.3 12A9 9 0 0 1 6 19",
+  panel: "M4 3.5h16q2 0 2 2v13q0 2-2 2H4q-2 0-2-2v-13q0-2 2-2ZM2 8h20M10 8v12m3-8h5m-5 4h3",
+  box: "m12 2 9.5 5.3v10L12 22l-9.5-4.7v-10ZM2.8 7.5 12 13l9.2-5.5M12 13v8.5M7.3 4.7l9.4 5.4v4",
+  cloud: "M8 18H6A4.5 4.5 0 1 1 6.6 9a6.5 6.5 0 0 1 12.8 1.5A3.9 3.9 0 0 1 19 18h-2M15 11l-5 4h5l-5 6",
+  tiles: "M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM17.5 2v9M13 6.5h9",
+  layers: "m12 2 10 5.6L12 13 2 7.6ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5",
+  landscape: "M4 3.5h16q2 0 2 2v13q0 2-2 2H4q-2 0-2-2v-13q0-2 2-2Zm-1.5 14L8 12l4 4 4-6 6 7M9.5 8a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 1 1 3.2 0Z",
+  battery: "M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2m9 0h2a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2m7 3v4M12 3l-5 10h7l-5 8",
+  group: "M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20a8 6 0 0 1 16 0M17 4.5a4 4 0 0 1 0 7m2 3a6 6 0 0 1 3 5",
+  frames: "M8 8H2V2h14v6M2 8v8h6M8 8h14v14H8zM12 12h6m-6 4h3",
+  status: "M2 5h20v14H2zM6 15v-3m4 3V9m4 6v-5m4 5v-2",
+  smile: "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM8.5 9v1m7-1v1M8 14a4.5 4.5 0 0 0 8 0",
+  download: "M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4",
+  pen: "M4 20l2-11 10-5 4 4-5 10ZM4 20l6-6m3-2a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 1 1 3.6 0ZM17 2l5 5",
+  palette: "M21.7 11a9.7 9.7 0 1 0-9.7 10.7q3.3 0 2.1-3.3T17 15q4.7.4 4.7-4ZM7 13h.1M9 8h.1M14 7h.1M17 10h.1",
+};
 
+const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif";
+const MONO = "'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Rough glyph widths in em, good enough to wrap descriptions without a font engine.
-function charWidth(ch) {
-  const c = ch.codePointAt(0);
-  if (c >= 0x2e80) return 1;
-  if (ch === " ") return 0.28;
-  if (/[A-Z0-9@#%&mwMW]/.test(ch)) return 0.64;
-  if (/[il.,:;'!|]/.test(ch)) return 0.28;
-  return 0.53;
+// A single self-contained image works in GitHub's image proxy and in offline previews.
+async function headerSvg() {
+  const template = await readFile(join(ROOT, "scripts/art/header.svg"), "utf8");
+  const horizon = await readFile(join(ROOT, "scripts/art/horizon.webp"), "base64");
+  return template.replace('href="horizon.webp"', `href="data:image/webp;base64,${horizon}"`);
 }
-const textWidth = (s, size) => [...s].reduce((w, ch) => w + charWidth(ch), 0) * size;
 
-function wrap(text, size, maxWidth, maxLines) {
-  // Break CJK anywhere, latin on spaces.
-  const tokens = text.match(/[⺀-￿]|[^\s⺀-￿]+|\s+/g) ?? [];
-  const lines = [];
-  let line = "";
-  for (const tok of tokens) {
-    const next = line + tok;
-    if (textWidth(next.trimEnd(), size) <= maxWidth || line === "") line = next;
-    else {
-      lines.push(line.trim());
-      line = tok.trimStart();
+function theme(palette) {
+  return `<style>
+    svg { --paper:#fafbff; --ink:#15213b; --body:#3d4b64; --muted:#55657e; --line:#d5deeb;
+          --accent:${palette.light}; --wash:${palette.wash}; --tint:.13; --filigree:.38; --foil:#fff }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#10192b; --ink:#f4f7ff; --body:#c6d2e6; --muted:#a0b1cd; --line:#303e56;
+            --accent:${palette.dark}; --tint:.11; --filigree:.42; --foil:#202c42 }
+    }
+    text { font-family:${SANS}; fill:var(--ink) }
+    .description { fill:var(--body); font-size:15px }
+    .label { fill:var(--muted); font-size:13.5px }
+    @media (max-width:350px) {
+      .description { font-size:16.5px }
+      .project { font-size:20px }
+      .label { font-size:14px }
+    }
+    @media (max-width:310px) {
+      .description { font-size:17.5px }
+      .label { font-size:15px }
+    }
+    .number { font-family:${MONO}; font-variant-numeric:tabular-nums }
+  </style>`;
+}
+
+const STAR = "M8 1.5 10 5.7 14.8 6.4 11.4 9.7 12.2 14.5 8 12.2 3.8 14.5 4.6 9.7 1.2 6.4 6 5.7Z";
+const SPARK = "M0-9Q.8-.8 8 0Q.8.8 0 9Q-.8.8-8 0Q-.8-.8 0-9";
+
+// Engraved line work fades out before it reaches the copy.
+function engraving(group) {
+  const paths = [];
+  for (let i = 0; i < 19; i++) {
+    switch (group) {
+      case "ai":
+        paths.push(`<ellipse cx="385" cy="154" rx="${54 + i * 4}" ry="${16 + i * 2.55}" transform="rotate(${-48 + i * 1.4} 385 154)"/>`);
+        break;
+      case "desktop":
+        paths.push(`<path d="M214 ${140 + i * 2}C295 ${91 + i * 5} 337 ${214 - i * 3} 440 ${52 + i * 5}"/>`);
+        break;
+      case "device":
+        paths.push(`<ellipse cx="${362 + i * 2}" cy="161" rx="${34 + i * 4.6}" ry="${85 - i * 2.8}" transform="rotate(${i * 4 - 69} 381 155)"/>`);
+        break;
+      case "web":
+        paths.push(`<path d="M215 ${116 + i * 2}C351 ${239 - 4 * i} ${327 + 3 * i} 32 442 ${109 + 4 * i}"/>`);
+        break;
     }
   }
-  if (line.trim()) lines.push(line.trim());
-  if (lines.length > maxLines) {
-    let last = lines[maxLines - 1];
-    while (textWidth(last + "…", size) > maxWidth) last = [...last].slice(0, -1).join("");
-    lines.splice(maxLines - 1, Infinity, last.trimEnd() + "…");
-  }
-  return lines;
+  return paths.join("\n      ");
 }
-
-// Deterministic PRNG so regenerating the header does not churn git diffs.
-function rng(seed) {
-  return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
-}
-
-function headerSvg() {
-  const W = 1200, H = 340;
-  const rand = rng(42);
-  const stars = Array.from({ length: 90 }, (_, i) => {
-    const x = (rand() * W).toFixed(1), y = (rand() * H).toFixed(1);
-    const r = (rand() * 1.2 + 0.3).toFixed(2);
-    const d = (rand() * 6).toFixed(2), t = (rand() * 3 + 3).toFixed(2);
-    return `<circle class="tw" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${d}s;animation-duration:${t}s"/>`;
-  }).join("");
-
-  const cx = 945, cy = 170;
-  const orbits = [
-    { rx: 92, ry: 30, dur: 9, r: 5, fill: "#5eead4" },
-    { rx: 150, ry: 50, dur: 16, r: 7, fill: "#a78bfa" },
-    { rx: 212, ry: 72, dur: 26, r: 9, fill: "#f9a8d4", ring: true },
-  ];
-  const ellipse = (o) => `M ${cx - o.rx} ${cy} a ${o.rx} ${o.ry} 0 1 0 ${o.rx * 2} 0 a ${o.rx} ${o.ry} 0 1 0 ${-o.rx * 2} 0`;
-  const orbitSvg = orbits.map((o, i) => `
-    <path d="${ellipse(o)}" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-dasharray="2 6"/>
-    <g>
-      <circle r="${o.r}" fill="${o.fill}" filter="url(#soft)"/>
-      ${o.ring ? `<ellipse rx="${o.r + 7}" ry="3" fill="none" stroke="${o.fill}" stroke-opacity=".7" transform="rotate(-14)"/>` : ""}
-      <animateMotion dur="${o.dur}s" repeatCount="indefinite" begin="-${(o.dur * (0.15 + i * 0.3)).toFixed(1)}s" path="${ellipse(o)}"/>
-    </g>`).join("");
-
-  const typed = "> local-first tools for AI agents, native desktops & the edge";
-  const charW = 16 * 0.6;
-  const typedW = Math.ceil(typed.length * charW);
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="OddlyLabs — local-first tools for AI agents, native desktops and the edge">
-  <style>
-    .tw { fill: #fff; animation: tw 4s ease-in-out infinite; }
-    @keyframes tw { 0%,100% { opacity: .15 } 50% { opacity: .9 } }
-    .cursor { animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0 } }
-    .glow { animation: pulse 5s ease-in-out infinite; transform-origin: ${cx}px ${cy}px; }
-    @keyframes pulse { 0%,100% { transform: scale(1); opacity: .55 } 50% { transform: scale(1.12); opacity: .85 } }
-    @media (prefers-reduced-motion: reduce) { .tw, .cursor, .glow { animation: none } }
-  </style>
-  <defs>
-    <radialGradient id="bg" cx="78%" cy="50%" r="85%">
-      <stop offset="0%" stop-color="#141b33"/>
-      <stop offset="55%" stop-color="#0a0f1f"/>
-      <stop offset="100%" stop-color="#05070d"/>
-    </radialGradient>
-    <radialGradient id="sun" cx="40%" cy="36%" r="70%">
-      <stop offset="0%" stop-color="#fff8d6"/>
-      <stop offset="35%" stop-color="#ffd166"/>
-      <stop offset="75%" stop-color="#f77f00"/>
-      <stop offset="100%" stop-color="#7a2a05"/>
-    </radialGradient>
-    <radialGradient id="halo">
-      <stop offset="0%" stop-color="#ffd166" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fff3c4"/>
-      <stop offset="55%" stop-color="#ffd166"/>
-      <stop offset="100%" stop-color="#f9a8d4"/>
-    </linearGradient>
-    <filter id="soft"><feGaussianBlur stdDeviation=".6"/></filter>
-    <clipPath id="frame"><rect width="${W}" height="${H}" rx="22"/></clipPath>
-    <clipPath id="type">
-      <rect x="80" y="232" height="30" width="0">
-        <animate attributeName="width" values="0;${typedW};${typedW};0" keyTimes="0;.45;.92;1" dur="9s" repeatCount="indefinite"/>
-      </rect>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="${W}" height="${H}" fill="url(#bg)"/>
-    ${stars}
-    <circle class="glow" cx="${cx}" cy="${cy}" r="110" fill="url(#halo)"/>
-    ${orbitSvg}
-    <circle cx="${cx}" cy="${cy}" r="34" fill="url(#sun)"/>
-  </g>
-  <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="22" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
-
-  <text x="80" y="104" font-family="${MONO}" font-size="16" fill="#5eead4">~/oddlylabs <tspan fill="#7c86a2">$</tspan> <tspan fill="#c9d1e3">whoami</tspan></text>
-  <text x="76" y="178" font-family="${SANS}" font-size="72" font-weight="800" letter-spacing="-1.5" fill="url(#name)">OddlyLabs</text>
-  <text x="80" y="214" font-family="${SANS}" font-size="20" fill="#c9d1e3">做本地优先的小工具 · AI 智能体 · 原生桌面 · 边缘网络</text>
-  <g clip-path="url(#type)">
-    <text x="80" y="254" font-family="${MONO}" font-size="16" fill="#ffd166">${esc(typed)}</text>
-  </g>
-  <rect class="cursor" x="80" y="240" width="9" height="18" fill="#ffd166">
-    <animate attributeName="x" values="80;${80 + typedW};${80 + typedW};80" keyTimes="0;.45;.92;1" dur="9s" repeatCount="indefinite"/>
-  </rect>
-</svg>
-`;
-}
-
-const BOOK = "M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z";
-const STAR = "M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z";
 
 function cardSvg(item, repo, lang) {
-  const W = 420, H = 132, accent = GROUP_ACCENT[item.group];
-  const desc = wrap(item[lang], 13.5, W - 48, 2);
+  const palette = PALETTES[item.group];
   const language = repo.primaryLanguage ?? { name: "Markdown", color: "#8b949e" };
-  const langX = 24, starX = langX + 20 + textWidth(language.name, 12.5) + 18;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(item.repo)}: ${esc(item[lang])}">
+  const lines = item[lang];
+  const firstLine = lines.length === 1 ? 91 : 79;
+  const description = lines.map((line, index) =>
+    `<text x="23" y="${firstLine + index * 23}" class="description">${esc(line)}</text>`
+  ).join("\n    ");
+  const title = esc(item.repo);
+  const summary = esc(lines.join(lang === "zh" ? "" : " "));
+  const stars = repo.stargazerCount.toLocaleString("en-US");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="158" viewBox="0 0 400 158" role="img" aria-labelledby="title">
+  <title id="title">${title} · ${summary} · ${esc(language.name)} · ★ ${stars}</title>
+  ${theme(palette)}
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10172b"/>
-      <stop offset="100%" stop-color="#090d18"/>
+    <clipPath id="edge"><rect x="2.5" y="2.5" width="395" height="153" rx="15"/></clipPath>
+    <linearGradient id="tint" x2="1" y2=".3">
+      <stop stop-color="var(--wash)" stop-opacity=".46"/>
+      <stop offset=".48" stop-color="var(--wash)" stop-opacity="0"/>
+      <stop offset="1" stop-color="var(--wash)"/>
     </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${accent}"/>
-      <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+    <linearGradient id="etch" x1="222" y1="119" x2="402" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="var(--accent)" stop-opacity="0"/>
+      <stop offset=".58" stop-color="var(--accent)" stop-opacity=".35"/>
+      <stop offset="1" stop-color="var(--accent)"/>
     </linearGradient>
+    <linearGradient id="enamel" x2=".7" y2="1">
+      <stop stop-color="var(--foil)"/>
+      <stop offset="1" stop-color="var(--wash)" stop-opacity=".24"/>
+    </linearGradient>
+    <pattern id="dust" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".76" fill="var(--accent)"/></pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="veil"><rect x="230" width="170" height="154" fill="url(#fade)"/></mask>
   </defs>
-  <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="url(#bg)" stroke="#232c45"/>
-  <rect x="24" y="0" width="${W * 0.55}" height="2" fill="url(#edge)"/>
-  <path d="${BOOK}" transform="translate(24 22)" fill="${accent}"/>
-  <text x="48" y="35" font-family="${SANS}" font-size="16.5" font-weight="700" fill="#eef2ff">${esc(item.repo)}</text>
-  ${desc.map((l, i) => `<text x="24" y="${66 + i * 21}" font-family="${SANS}" font-size="13.5" fill="#9aa4bd">${esc(l)}</text>`).join("\n  ")}
-  <circle cx="${langX + 6}" cy="${H - 22}" r="6" fill="${language.color ?? "#8b949e"}"/>
-  <text x="${langX + 18}" y="${H - 18}" font-family="${SANS}" font-size="12.5" fill="#7c86a2">${esc(language.name)}</text>
-  <path d="${STAR}" transform="translate(${starX} ${H - 30}) scale(.85)" fill="#7c86a2"/>
-  <text x="${starX + 18}" y="${H - 18}" font-family="${SANS}" font-size="12.5" fill="#7c86a2">${repo.stargazerCount}</text>
+  <g clip-path="url(#edge)">
+    <rect width="400" height="158" fill="var(--paper)"/>
+    <rect width="400" height="158" fill="url(#tint)" opacity="var(--tint)"/>
+    <rect x="230" width="170" height="154" fill="url(#dust)" opacity=".15" mask="url(#veil)"/>
+    <g fill="none" stroke="url(#etch)" stroke-width=".8" opacity="var(--filigree)">
+      ${engraving(item.group)}
+    </g>
+    <g fill="var(--accent)">
+      <path d="${SPARK}" transform="translate(350 127) scale(.86)"/>
+      <path d="${SPARK}" transform="translate(372 113) scale(.43)"/>
+      <circle cx="323" cy="136" r="1.55"/>
+    </g>
+    <g transform="translate(22 21)">
+      <rect width="36" height="36" rx="11" fill="url(#enamel)" stroke="var(--accent)" stroke-opacity=".32"/>
+      <path d="${ICONS[item.icon]}" transform="translate(7.2 7.2) scale(.9)" fill="none" stroke="var(--accent)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="project" x="70" y="45" font-size="18.5" font-weight="650" letter-spacing="-.42">${title}</text>
+    <path d="M365 44l11-11m-10 0h10v10" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    ${description}
+    <circle cx="28" cy="130" r="5" fill="${language.color ?? "#8b949e"}" stroke="var(--body)" stroke-opacity=".2"/>
+    <text x="40" y="134.5" class="label">${esc(language.name)}</text>
+    <path d="M122 124v12" stroke="var(--line)"/>
+    <path d="${STAR}" transform="translate(137 122)" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="1.35" stroke-linejoin="round"/>
+    <text x="159" y="134.5" class="label number">${stars}</text>
+  </g>
+  <rect x="2.5" y="2.5" width="395" height="153" rx="15" fill="none" stroke="var(--line)"/>
 </svg>
 `;
 }
 
-function overviewSvg(stats, langs, lang) {
-  const W = 860, H = 196;
-  const L = lang === "zh"
-    ? { title: "概览", repos: "原创仓库", stars: "获得 Star", followers: "关注者", contrib: "近一年贡献", langs: "常用语言 · 按代码量" }
-    : { title: "Overview", repos: "Original repos", stars: "Stars earned", followers: "Followers", contrib: "Contributions (1y)", langs: "Languages by code size" };
-  const items = [
-    [L.repos, stats.repos, "#ffd166"],
-    [L.stars, stats.stars, "#5eead4"],
-    [L.followers, stats.followers, "#a78bfa"],
-    [L.contrib, stats.contributions, "#f9a8d4"],
-  ];
-  const statSvg = items.map(([label, value, color], i) => {
-    const x = 32 + (i % 2) * 170, y = 76 + Math.floor(i / 2) * 72;
-    return `<text x="${x}" y="${y}" font-family="${SANS}" font-size="30" font-weight="800" fill="${color}">${value.toLocaleString("en-US")}</text>
-  <text x="${x}" y="${y + 22}" font-family="${SANS}" font-size="13" fill="#7c86a2">${esc(label)}</text>`;
-  }).join("\n  ");
-
-  const barX = 400, barW = W - barX - 32, barY = 64;
-  let x = barX;
-  const segments = langs.map((l) => {
-    const w = Math.max(l.share * barW, 2);
-    const s = `<rect x="${x.toFixed(1)}" y="${barY}" width="${w.toFixed(1)}" height="10" fill="${l.color}"/>`;
-    x += w;
-    return s;
-  }).join("");
-  const legend = langs.map((l, i) => {
-    const lx = barX + (i % 3) * (barW / 3), ly = barY + 44 + Math.floor(i / 3) * 30;
-    return `<circle cx="${lx + 5}" cy="${ly - 4}" r="5" fill="${l.color}"/>
-  <text x="${lx + 16}" y="${ly}" font-family="${SANS}" font-size="13" fill="#c9d1e3">${esc(l.name)} <tspan fill="#7c86a2">${(l.share * 100).toFixed(1)}%</tspan></text>`;
-  }).join("\n  ");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L.title)}">
+function panelSvg(title, content) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="190" viewBox="0 0 400 190" role="img" aria-label="${esc(title)}">
+  ${theme(PALETTES.ai)}
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10172b"/>
-      <stop offset="100%" stop-color="#090d18"/>
-    </linearGradient>
-    <clipPath id="bar"><rect x="${barX}" y="${barY}" width="${barW}" height="10" rx="5"/></clipPath>
+    <radialGradient id="light" cx="1" cy="0" r="1">
+      <stop stop-color="#829fea" stop-opacity=".13"/><stop offset="1" stop-color="#829fea" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="16" fill="url(#bg)" stroke="#232c45"/>
-  <text x="32" y="36" font-family="${MONO}" font-size="13" fill="#5eead4">// ${esc(L.title.toLowerCase())}</text>
-  <text x="${barX}" y="36" font-family="${MONO}" font-size="13" fill="#5eead4">// ${esc(L.langs)}</text>
-  <line x1="368" y1="28" x2="368" y2="${H - 28}" stroke="#232c45"/>
-  ${statSvg}
-  <g clip-path="url(#bar)">${segments}</g>
-  ${legend}
+  <rect x="2.5" y="2.5" width="395" height="185" rx="16" fill="var(--paper)" stroke="var(--line)"/>
+  <rect x="2.5" y="2.5" width="395" height="185" rx="16" fill="url(#light)"/>
+  ${content}
 </svg>
 `;
+}
+
+function overviewSvg(stats, lang) {
+  const labels = lang === "zh"
+    ? ["原创仓库", "获得的星标", "关注者", "近一年贡献"]
+    : ["Original repos", "Stars received", "Followers", "Contributions (1y)"];
+  const values = [stats.repos, stats.stars, stats.followers, stats.contributions];
+  const metrics = labels.map((label, i) => {
+    const x = i % 2 === 0 ? 26 : 225;
+    const y = i < 2 ? 54 : 134;
+    return `<g transform="translate(${x} ${y})">
+    <text font-size="31" font-weight="650" letter-spacing="-1">${values[i].toLocaleString("en-US")}</text>
+    <text y="22" class="label">${label}</text>
+  </g>`;
+  });
+  return panelSvg(labels.map((label, i) => `${label} ${values[i]}`).join(" · "), `<path d="M200 24V84M200 106V166M26 95H189M211 95H374" stroke="var(--line)"/>
+  <path d="${SPARK}" transform="translate(200 95)" fill="var(--accent)"/>
+  ${metrics.join("\n  ")}`);
+}
+
+function languagesSvg(languages, lang) {
+  const title = lang === "zh" ? "编程语言占比（按代码量）" : "Languages by code size";
+  let offset = 24;
+  const segments = languages.map(({ share, color }) => {
+    const start = offset;
+    offset += share * 352;
+    return `<rect x="${start.toFixed(2)}" y="59" width="${(share * 352).toFixed(2)}" height="10" fill="${color}"/>`;
+  });
+  const legend = languages.map(({ name, color, share }, index) => {
+    const label = lang === "zh" && name === "Other" ? "其他" : name;
+    const x = index % 2 === 0 ? 24 : 216;
+    const y = 100 + Math.floor(index / 2) * 29;
+    return `<g transform="translate(${x} ${y})">
+    <circle cx="5" cy="-4.5" r="4.8" fill="${color}"/>
+    <text x="18" font-size="${label.length > 13 ? 11 : 13.5}">${esc(label)}</text>
+    <text x="160" text-anchor="end" class="number label">${(share * 100).toFixed(1)}%</text>
+  </g>`;
+  });
+  return panelSvg(title, `<text x="24" y="41" font-size="16" font-weight="600">${title}</text>
+  <clipPath id="bar"><rect x="24" y="59" width="352" height="10" rx="5"/></clipPath>
+  <g clip-path="url(#bar)">
+    ${segments.join("\n    ")}
+  </g>
+  ${legend.join("\n  ")}`);
 }
 
 async function fetchProfile(token) {
@@ -280,7 +340,7 @@ async function write(path, content) {
 }
 
 async function main() {
-  await write(join(ASSETS, "header.svg"), headerSvg());
+  await write(join(ASSETS, "header.svg"), await headerSvg());
 
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
@@ -309,7 +369,7 @@ async function main() {
   const sorted = [...bytes.values()].sort((a, b) => b.size - a.size);
   const top = sorted.slice(0, 5).map((l) => ({ ...l, share: l.size / total }));
   const rest = sorted.slice(5).reduce((s, l) => s + l.size, 0);
-  if (rest) top.push({ name: "Other", color: "#4b5571", share: rest / total });
+  if (rest) top.push({ name: "Other", color: "#75819b", share: rest / total });
 
   const stats = {
     repos: user.repositories.nodes.length,
@@ -317,8 +377,11 @@ async function main() {
     followers: user.followers.totalCount,
     contributions: user.contributionsCollection.contributionCalendar.totalContributions,
   };
-  await write(join(ASSETS, "overview.svg"), overviewSvg(stats, top, "en"));
-  await write(join(ASSETS, "overview.zh.svg"), overviewSvg(stats, top, "zh"));
+  for (const lang of ["en", "zh"]) {
+    const suffix = lang === "zh" ? ".zh.svg" : ".svg";
+    await write(join(ASSETS, `overview${suffix}`), overviewSvg(stats, lang));
+    await write(join(ASSETS, `languages${suffix}`), languagesSvg(top, lang));
+  }
   console.log(`Built header, ${FEATURED.length} cards x2 and overview`, stats);
 }
 

@@ -1,22 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="132" viewBox="0 0 420 132" role="img" aria-label="gnome-topline: A compact, modular system status line for the GNOME top bar.">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="158" viewBox="0 0 400 158" role="img" aria-labelledby="title">
+  <title id="title">gnome-topline · A compact, modular system monitor for the GNOME top bar · JavaScript · ★ 0</title>
+  <style>
+    svg { --paper:#fafbff; --ink:#15213b; --body:#3d4b64; --muted:#55657e; --line:#d5deeb;
+          --accent:#6441aa; --wash:#a187f7; --tint:.13; --filigree:.38; --foil:#fff }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#10192b; --ink:#f4f7ff; --body:#c6d2e6; --muted:#a0b1cd; --line:#303e56;
+            --accent:#c3adff; --tint:.11; --filigree:.42; --foil:#202c42 }
+    }
+    text { font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif; fill:var(--ink) }
+    .description { fill:var(--body); font-size:15px }
+    .label { fill:var(--muted); font-size:13.5px }
+    @media (max-width:350px) {
+      .description { font-size:16.5px }
+      .project { font-size:20px }
+      .label { font-size:14px }
+    }
+    @media (max-width:310px) {
+      .description { font-size:17.5px }
+      .label { font-size:15px }
+    }
+    .number { font-family:'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace; font-variant-numeric:tabular-nums }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10172b"/>
-      <stop offset="100%" stop-color="#090d18"/>
+    <clipPath id="edge"><rect x="2.5" y="2.5" width="395" height="153" rx="15"/></clipPath>
+    <linearGradient id="tint" x2="1" y2=".3">
+      <stop stop-color="var(--wash)" stop-opacity=".46"/>
+      <stop offset=".48" stop-color="var(--wash)" stop-opacity="0"/>
+      <stop offset="1" stop-color="var(--wash)"/>
     </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    <linearGradient id="etch" x1="222" y1="119" x2="402" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="var(--accent)" stop-opacity="0"/>
+      <stop offset=".58" stop-color="var(--accent)" stop-opacity=".35"/>
+      <stop offset="1" stop-color="var(--accent)"/>
     </linearGradient>
+    <linearGradient id="enamel" x2=".7" y2="1">
+      <stop stop-color="var(--foil)"/>
+      <stop offset="1" stop-color="var(--wash)" stop-opacity=".24"/>
+    </linearGradient>
+    <pattern id="dust" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".76" fill="var(--accent)"/></pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="veil"><rect x="230" width="170" height="154" fill="url(#fade)"/></mask>
   </defs>
-  <rect x=".5" y=".5" width="419" height="131" rx="14" fill="url(#bg)" stroke="#232c45"/>
-  <rect x="24" y="0" width="231.00000000000003" height="2" fill="url(#edge)"/>
-  <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" transform="translate(24 22)" fill="#a78bfa"/>
-  <text x="48" y="35" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#eef2ff">gnome-topline</text>
-  <text x="24" y="66" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13.5" fill="#9aa4bd">A compact, modular system status line for the GNOME top</text>
-  <text x="24" y="87" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13.5" fill="#9aa4bd">bar.</text>
-  <circle cx="30" cy="110" r="6" fill="#f1e05a"/>
-  <text x="42" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="12.5" fill="#7c86a2">JavaScript</text>
-  <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" transform="translate(127.87500000000001 102) scale(.85)" fill="#7c86a2"/>
-  <text x="145.875" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="12.5" fill="#7c86a2">0</text>
+  <g clip-path="url(#edge)">
+    <rect width="400" height="158" fill="var(--paper)"/>
+    <rect width="400" height="158" fill="url(#tint)" opacity="var(--tint)"/>
+    <rect x="230" width="170" height="154" fill="url(#dust)" opacity=".15" mask="url(#veil)"/>
+    <g fill="none" stroke="url(#etch)" stroke-width=".8" opacity="var(--filigree)">
+      <ellipse cx="362" cy="161" rx="34" ry="85" transform="rotate(-69 381 155)"/>
+      <ellipse cx="364" cy="161" rx="38.6" ry="82.2" transform="rotate(-65 381 155)"/>
+      <ellipse cx="366" cy="161" rx="43.2" ry="79.4" transform="rotate(-61 381 155)"/>
+      <ellipse cx="368" cy="161" rx="47.8" ry="76.6" transform="rotate(-57 381 155)"/>
+      <ellipse cx="370" cy="161" rx="52.4" ry="73.8" transform="rotate(-53 381 155)"/>
+      <ellipse cx="372" cy="161" rx="57" ry="71" transform="rotate(-49 381 155)"/>
+      <ellipse cx="374" cy="161" rx="61.599999999999994" ry="68.2" transform="rotate(-45 381 155)"/>
+      <ellipse cx="376" cy="161" rx="66.19999999999999" ry="65.4" transform="rotate(-41 381 155)"/>
+      <ellipse cx="378" cy="161" rx="70.8" ry="62.6" transform="rotate(-37 381 155)"/>
+      <ellipse cx="380" cy="161" rx="75.4" ry="59.8" transform="rotate(-33 381 155)"/>
+      <ellipse cx="382" cy="161" rx="80" ry="57" transform="rotate(-29 381 155)"/>
+      <ellipse cx="384" cy="161" rx="84.6" ry="54.2" transform="rotate(-25 381 155)"/>
+      <ellipse cx="386" cy="161" rx="89.19999999999999" ry="51.400000000000006" transform="rotate(-21 381 155)"/>
+      <ellipse cx="388" cy="161" rx="93.8" ry="48.6" transform="rotate(-17 381 155)"/>
+      <ellipse cx="390" cy="161" rx="98.39999999999999" ry="45.800000000000004" transform="rotate(-13 381 155)"/>
+      <ellipse cx="392" cy="161" rx="103" ry="43" transform="rotate(-9 381 155)"/>
+      <ellipse cx="394" cy="161" rx="107.6" ry="40.2" transform="rotate(-5 381 155)"/>
+      <ellipse cx="396" cy="161" rx="112.19999999999999" ry="37.400000000000006" transform="rotate(-1 381 155)"/>
+      <ellipse cx="398" cy="161" rx="116.8" ry="34.6" transform="rotate(3 381 155)"/>
+    </g>
+    <g fill="var(--accent)">
+      <path d="M0-9Q.8-.8 8 0Q.8.8 0 9Q-.8.8-8 0Q-.8-.8 0-9" transform="translate(350 127) scale(.86)"/>
+      <path d="M0-9Q.8-.8 8 0Q.8.8 0 9Q-.8.8-8 0Q-.8-.8 0-9" transform="translate(372 113) scale(.43)"/>
+      <circle cx="323" cy="136" r="1.55"/>
+    </g>
+    <g transform="translate(22 21)">
+      <rect width="36" height="36" rx="11" fill="url(#enamel)" stroke="var(--accent)" stroke-opacity=".32"/>
+      <path d="M2 5h20v14H2zM6 15v-3m4 3V9m4 6v-5m4 5v-2" transform="translate(7.2 7.2) scale(.9)" fill="none" stroke="var(--accent)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="project" x="70" y="45" font-size="18.5" font-weight="650" letter-spacing="-.42">gnome-topline</text>
+    <path d="M365 44l11-11m-10 0h10v10" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="23" y="79" class="description">A compact, modular system monitor</text>
+    <text x="23" y="102" class="description">for the GNOME top bar</text>
+    <circle cx="28" cy="130" r="5" fill="#f1e05a" stroke="var(--body)" stroke-opacity=".2"/>
+    <text x="40" y="134.5" class="label">JavaScript</text>
+    <path d="M122 124v12" stroke="var(--line)"/>
+    <path d="M8 1.5 10 5.7 14.8 6.4 11.4 9.7 12.2 14.5 8 12.2 3.8 14.5 4.6 9.7 1.2 6.4 6 5.7Z" transform="translate(137 122)" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="1.35" stroke-linejoin="round"/>
+    <text x="159" y="134.5" class="label number">0</text>
+  </g>
+  <rect x="2.5" y="2.5" width="395" height="153" rx="15" fill="none" stroke="var(--line)"/>
 </svg>

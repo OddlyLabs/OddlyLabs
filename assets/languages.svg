@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="190" viewBox="0 0 400 190" role="img" aria-label="Languages by code size">
+  <style>
+    svg { --paper:#fafbff; --ink:#15213b; --body:#3d4b64; --muted:#55657e; --line:#d5deeb;
+          --accent:#92501d; --wash:#f5ad58; --tint:.13; --filigree:.38; --foil:#fff }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#10192b; --ink:#f4f7ff; --body:#c6d2e6; --muted:#a0b1cd; --line:#303e56;
+            --accent:#ffcf89; --tint:.11; --filigree:.42; --foil:#202c42 }
+    }
+    text { font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif; fill:var(--ink) }
+    .description { fill:var(--body); font-size:15px }
+    .label { fill:var(--muted); font-size:13.5px }
+    @media (max-width:350px) {
+      .description { font-size:16.5px }
+      .project { font-size:20px }
+      .label { font-size:14px }
+    }
+    @media (max-width:310px) {
+      .description { font-size:17.5px }
+      .label { font-size:15px }
+    }
+    .number { font-family:'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace; font-variant-numeric:tabular-nums }
+  </style>
+  <defs>
+    <radialGradient id="light" cx="1" cy="0" r="1">
+      <stop stop-color="#829fea" stop-opacity=".13"/><stop offset="1" stop-color="#829fea" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="2.5" y="2.5" width="395" height="185" rx="16" fill="var(--paper)" stroke="var(--line)"/>
+  <rect x="2.5" y="2.5" width="395" height="185" rx="16" fill="url(#light)"/>
+  <text x="24" y="41" font-size="16" font-weight="600">Languages by code size</text>
+  <clipPath id="bar"><rect x="24" y="59" width="352" height="10" rx="5"/></clipPath>
+  <g clip-path="url(#bar)">
+    <rect x="24.00" y="59" width="98.79" height="10" fill="#dea584"/>
+    <rect x="122.79" y="59" width="79.25" height="10" fill="#f1e05a"/>
+    <rect x="202.05" y="59" width="43.09" height="10" fill="#00ADD8"/>
+    <rect x="245.14" y="59" width="30.06" height="10" fill="#3178c6"/>
+    <rect x="275.19" y="59" width="23.93" height="10" fill="#e34c26"/>
+    <rect x="299.12" y="59" width="76.88" height="10" fill="#75819b"/>
+  </g>
+  <g transform="translate(24 100)">
+    <circle cx="5" cy="-4.5" r="4.8" fill="#dea584"/>
+    <text x="18" font-size="13.5">Rust</text>
+    <text x="160" text-anchor="end" class="number label">28.1%</text>
+  </g>
+  <g transform="translate(216 100)">
+    <circle cx="5" cy="-4.5" r="4.8" fill="#f1e05a"/>
+    <text x="18" font-size="13.5">JavaScript</text>
+    <text x="160" text-anchor="end" class="number label">22.5%</text>
+  </g>
+  <g transform="translate(24 129)">
+    <circle cx="5" cy="-4.5" r="4.8" fill="#00ADD8"/>
+    <text x="18" font-size="13.5">Go</text>
+    <text x="160" text-anchor="end" class="number label">12.2%</text>
+  </g>
+  <g transform="translate(216 129)">
+    <circle cx="5" cy="-4.5" r="4.8" fill="#3178c6"/>
+    <text x="18" font-size="13.5">TypeScript</text>
+    <text x="160" text-anchor="end" class="number label">8.5%</text>
+  </g>
+  <g transform="translate(24 158)">
+    <circle cx="5" cy="-4.5" r="4.8" fill="#e34c26"/>
+    <text x="18" font-size="13.5">HTML</text>
+    <text x="160" text-anchor="end" class="number label">6.8%</text>
+  </g>
+  <g transform="translate(216 158)">
+    <circle cx="5" cy="-4.5" r="4.8" fill="#75819b"/>
+    <text x="18" font-size="13.5">Other</text>
+    <text x="160" text-anchor="end" class="number label">21.8%</text>
+  </g>
+</svg>

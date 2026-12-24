@@ -1,21 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="132" viewBox="0 0 420 132" role="img" aria-label="CodexPanel: Codex 本地 Tauri 桌面控制面板，附远程浏览器桥接。">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="158" viewBox="0 0 400 158" role="img" aria-labelledby="title">
+  <title id="title">CodexPanel · 基于 Tauri 的 Codex 桌面控制面板，支持从远程浏览器接入 · HTML · ★ 1</title>
+  <style>
+    svg { --paper:#fafbff; --ink:#15213b; --body:#3d4b64; --muted:#55657e; --line:#d5deeb;
+          --accent:#92501d; --wash:#f5ad58; --tint:.13; --filigree:.38; --foil:#fff }
+    @media (prefers-color-scheme: dark) {
+      svg { --paper:#10192b; --ink:#f4f7ff; --body:#c6d2e6; --muted:#a0b1cd; --line:#303e56;
+            --accent:#ffcf89; --tint:.11; --filigree:.42; --foil:#202c42 }
+    }
+    text { font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif; fill:var(--ink) }
+    .description { fill:var(--body); font-size:15px }
+    .label { fill:var(--muted); font-size:13.5px }
+    @media (max-width:350px) {
+      .description { font-size:16.5px }
+      .project { font-size:20px }
+      .label { font-size:14px }
+    }
+    @media (max-width:310px) {
+      .description { font-size:17.5px }
+      .label { font-size:15px }
+    }
+    .number { font-family:'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace; font-variant-numeric:tabular-nums }
+  </style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10172b"/>
-      <stop offset="100%" stop-color="#090d18"/>
+    <clipPath id="edge"><rect x="2.5" y="2.5" width="395" height="153" rx="15"/></clipPath>
+    <linearGradient id="tint" x2="1" y2=".3">
+      <stop stop-color="var(--wash)" stop-opacity=".46"/>
+      <stop offset=".48" stop-color="var(--wash)" stop-opacity="0"/>
+      <stop offset="1" stop-color="var(--wash)"/>
     </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffd166"/>
-      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    <linearGradient id="etch" x1="222" y1="119" x2="402" y2="152" gradientUnits="userSpaceOnUse">
+      <stop stop-color="var(--accent)" stop-opacity="0"/>
+      <stop offset=".58" stop-color="var(--accent)" stop-opacity=".35"/>
+      <stop offset="1" stop-color="var(--accent)"/>
     </linearGradient>
+    <linearGradient id="enamel" x2=".7" y2="1">
+      <stop stop-color="var(--foil)"/>
+      <stop offset="1" stop-color="var(--wash)" stop-opacity=".24"/>
+    </linearGradient>
+    <pattern id="dust" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".76" fill="var(--accent)"/></pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="veil"><rect x="230" width="170" height="154" fill="url(#fade)"/></mask>
   </defs>
-  <rect x=".5" y=".5" width="419" height="131" rx="14" fill="url(#bg)" stroke="#232c45"/>
-  <rect x="24" y="0" width="231.00000000000003" height="2" fill="url(#edge)"/>
-  <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z" transform="translate(24 22)" fill="#ffd166"/>
-  <text x="48" y="35" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="16.5" font-weight="700" fill="#eef2ff">CodexPanel</text>
-  <text x="24" y="66" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="13.5" fill="#9aa4bd">Codex 本地 Tauri 桌面控制面板，附远程浏览器桥接。</text>
-  <circle cx="30" cy="110" r="6" fill="#e34c26"/>
-  <text x="42" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="12.5" fill="#7c86a2">HTML</text>
-  <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" transform="translate(94 102) scale(.85)" fill="#7c86a2"/>
-  <text x="112" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif" font-size="12.5" fill="#7c86a2">1</text>
+  <g clip-path="url(#edge)">
+    <rect width="400" height="158" fill="var(--paper)"/>
+    <rect width="400" height="158" fill="url(#tint)" opacity="var(--tint)"/>
+    <rect x="230" width="170" height="154" fill="url(#dust)" opacity=".15" mask="url(#veil)"/>
+    <g fill="none" stroke="url(#etch)" stroke-width=".8" opacity="var(--filigree)">
+      <ellipse cx="385" cy="154" rx="54" ry="16" transform="rotate(-48 385 154)"/>
+      <ellipse cx="385" cy="154" rx="58" ry="18.55" transform="rotate(-46.6 385 154)"/>
+      <ellipse cx="385" cy="154" rx="62" ry="21.1" transform="rotate(-45.2 385 154)"/>
+      <ellipse cx="385" cy="154" rx="66" ry="23.65" transform="rotate(-43.8 385 154)"/>
+      <ellipse cx="385" cy="154" rx="70" ry="26.2" transform="rotate(-42.4 385 154)"/>
+      <ellipse cx="385" cy="154" rx="74" ry="28.75" transform="rotate(-41 385 154)"/>
+      <ellipse cx="385" cy="154" rx="78" ry="31.299999999999997" transform="rotate(-39.6 385 154)"/>
+      <ellipse cx="385" cy="154" rx="82" ry="33.849999999999994" transform="rotate(-38.2 385 154)"/>
+      <ellipse cx="385" cy="154" rx="86" ry="36.4" transform="rotate(-36.8 385 154)"/>
+      <ellipse cx="385" cy="154" rx="90" ry="38.95" transform="rotate(-35.4 385 154)"/>
+      <ellipse cx="385" cy="154" rx="94" ry="41.5" transform="rotate(-34 385 154)"/>
+      <ellipse cx="385" cy="154" rx="98" ry="44.05" transform="rotate(-32.6 385 154)"/>
+      <ellipse cx="385" cy="154" rx="102" ry="46.599999999999994" transform="rotate(-31.200000000000003 385 154)"/>
+      <ellipse cx="385" cy="154" rx="106" ry="49.15" transform="rotate(-29.8 385 154)"/>
+      <ellipse cx="385" cy="154" rx="110" ry="51.699999999999996" transform="rotate(-28.400000000000002 385 154)"/>
+      <ellipse cx="385" cy="154" rx="114" ry="54.25" transform="rotate(-27 385 154)"/>
+      <ellipse cx="385" cy="154" rx="118" ry="56.8" transform="rotate(-25.6 385 154)"/>
+      <ellipse cx="385" cy="154" rx="122" ry="59.349999999999994" transform="rotate(-24.200000000000003 385 154)"/>
+      <ellipse cx="385" cy="154" rx="126" ry="61.9" transform="rotate(-22.8 385 154)"/>
+    </g>
+    <g fill="var(--accent)">
+      <path d="M0-9Q.8-.8 8 0Q.8.8 0 9Q-.8.8-8 0Q-.8-.8 0-9" transform="translate(350 127) scale(.86)"/>
+      <path d="M0-9Q.8-.8 8 0Q.8.8 0 9Q-.8.8-8 0Q-.8-.8 0-9" transform="translate(372 113) scale(.43)"/>
+      <circle cx="323" cy="136" r="1.55"/>
+    </g>
+    <g transform="translate(22 21)">
+      <rect width="36" height="36" rx="11" fill="url(#enamel)" stroke="var(--accent)" stroke-opacity=".32"/>
+      <path d="M4 3.5h16q2 0 2 2v13q0 2-2 2H4q-2 0-2-2v-13q0-2 2-2ZM2 8h20M10 8v12m3-8h5m-5 4h3" transform="translate(7.2 7.2) scale(.9)" fill="none" stroke="var(--accent)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="project" x="70" y="45" font-size="18.5" font-weight="650" letter-spacing="-.42">CodexPanel</text>
+    <path d="M365 44l11-11m-10 0h10v10" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="23" y="79" class="description">基于 Tauri 的 Codex 桌面控制面板，</text>
+    <text x="23" y="102" class="description">支持从远程浏览器接入</text>
+    <circle cx="28" cy="130" r="5" fill="#e34c26" stroke="var(--body)" stroke-opacity=".2"/>
+    <text x="40" y="134.5" class="label">HTML</text>
+    <path d="M122 124v12" stroke="var(--line)"/>
+    <path d="M8 1.5 10 5.7 14.8 6.4 11.4 9.7 12.2 14.5 8 12.2 3.8 14.5 4.6 9.7 1.2 6.4 6 5.7Z" transform="translate(137 122)" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="1.35" stroke-linejoin="round"/>
+    <text x="159" y="134.5" class="label number">1</text>
+  </g>
+  <rect x="2.5" y="2.5" width="395" height="153" rx="15" fill="none" stroke="var(--line)"/>
 </svg>

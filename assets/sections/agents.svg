@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg { color: #95501a }
+    @media (prefers-color-scheme: dark) { svg { color: #f5bc7a } }
+  </style>
+  <circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="16" ry="4.7" transform="rotate(-36 16 16)"/><path d="M16 9Q17 15 21 16Q17 17 16 23Q15 17 11 16Q15 15 16 9Z" fill="currentColor" stroke="none"/>
+</svg>
