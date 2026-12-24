@@ -1,5 +1,8 @@
 <p align="center">
-  <img width="100%" src="./assets/header.svg" alt="OddlyLabs · Local-first tools" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/header.svg" />
+    <img width="100%" src="./assets/earth.webp" alt="OddlyLabs · Local-first tools · Rotating Earth at sunrise" />
+  </picture>
 </p>
 
 <div align="center">
@@ -60,16 +63,11 @@ I like turning everyday annoyances into small tools. That includes plumbing for 
   <picture><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1060px)" width="100%" srcset="./assets/languages.svg" /><img width="49%" src="./assets/languages.svg" alt="Languages by code size" /></picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OddlyLabs/OddlyLabs/output/snake-dark.svg" />
-    <img width="100%" src="https://raw.githubusercontent.com/OddlyLabs/OddlyLabs/output/snake.svg" alt="Contribution graph snake" />
-  </picture>
-</p>
-
 <div align="center">
-
-<img width="100%" src="./assets/solar-system-24h.svg" alt="Solar System · 24-hour loop" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/black-hole-still.webp" />
+    <img width="100%" src="./assets/black-hole.webp" alt="Light bends around a black hole, revealing the far side of its rotating accretion disk" />
+  </picture>
 
 <sub>Cards and stats are refreshed daily by GitHub Actions</sub>
 

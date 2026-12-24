@@ -1,5 +1,8 @@
 <p align="center">
-  <img width="100%" src="./assets/header.svg" alt="OddlyLabs · 本地优先的小工具" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/header.svg" />
+    <img width="100%" src="./assets/earth.webp" alt="OddlyLabs · 本地优先的小工具 · 日出时分自转的地球" />
+  </picture>
 </p>
 
 <div align="center">
@@ -60,16 +63,11 @@
   <picture><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1060px)" width="100%" srcset="./assets/languages.zh.svg" /><img width="49%" src="./assets/languages.zh.svg" alt="按代码量统计的编程语言占比" /></picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OddlyLabs/OddlyLabs/output/snake-dark.svg" />
-    <img width="100%" src="https://raw.githubusercontent.com/OddlyLabs/OddlyLabs/output/snake.svg" alt="贡献图贪吃蛇" />
-  </picture>
-</p>
-
 <div align="center">
-
-<img width="100%" src="./assets/solar-system-24h.svg" alt="太阳系 · 24 小时循环动画" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/black-hole-still.webp" />
+    <img width="100%" src="./assets/black-hole.webp" alt="黑洞周围旋转的吸积盘，背面的光受引力弯曲，在黑洞上下形成弧光" />
+  </picture>
 
 <sub>项目卡片与统计数据每天由 GitHub Actions 自动更新</sub>
 

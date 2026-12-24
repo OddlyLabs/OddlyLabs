@@ -1,8 +1,11 @@
 // Generates the self-hosted SVGs used by the profile README:
-//   assets/header.svg                 animated banner (no network needed)
+//   assets/header.svg                 reduced-motion banner (offline)
 //   assets/cards/<repo>[.zh].svg      featured project cards
 //   assets/overview[.zh].svg          stats
 //   assets/languages[.zh].svg         language breakdown
+// The animated WebPs are rendered offline and served directly by the READMEs.
+// Earth maps: https://threejs.org/examples/textures/planets/ (atmosphere, lights, specular)
+// and https://github.com/turban/webgl-earth/blob/master/images/fair_clouds_4k.png.
 // Usage: GITHUB_TOKEN=... node scripts/build.mjs   (token is required for GraphQL)
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -286,16 +289,10 @@ function overviewSvg(stats, lang) {
 
 function languagesSvg(languages, lang) {
   const title = lang === "zh" ? "编程语言占比（按代码量）" : "Languages by code size";
-  let offset = 24;
-  const segments = languages.map(({ share, color }) => {
-    const start = offset;
-    offset += share * 352;
-    return `<rect x="${start.toFixed(2)}" y="59" width="${(share * 352).toFixed(2)}" height="10" fill="${color}"/>`;
-  });
   const legend = languages.map(({ name, color, share }, index) => {
     const label = lang === "zh" && name === "Other" ? "其他" : name;
     const x = index % 2 === 0 ? 24 : 216;
-    const y = 100 + Math.floor(index / 2) * 29;
+    const y = 81 + Math.floor(index / 2) * 37;
     return `<g transform="translate(${x} ${y})">
     <circle cx="5" cy="-4.5" r="4.8" fill="${color}"/>
     <text x="18" font-size="${label.length > 13 ? 11 : 13.5}">${esc(label)}</text>
@@ -303,10 +300,6 @@ function languagesSvg(languages, lang) {
   </g>`;
   });
   return panelSvg(title, `<text x="24" y="41" font-size="16" font-weight="600">${title}</text>
-  <clipPath id="bar"><rect x="24" y="59" width="352" height="10" rx="5"/></clipPath>
-  <g clip-path="url(#bar)">
-    ${segments.join("\n    ")}
-  </g>
   ${legend.join("\n  ")}`);
 }
 

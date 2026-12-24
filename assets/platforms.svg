@@ -22,12 +22,18 @@
       .androidstudio { fill: #6edaa4 }
       .git { fill: #ff876d }
     }
+    @media (prefers-reduced-motion: no-preference) {
+      .satellite { animation: orbit 21s linear infinite }
+    }
+    @keyframes orbit { to { transform: rotate(360deg) } }
   </style>
   <defs>
     <g id="orbit" fill="none" stroke="currentColor">
       <circle r="23" stroke-opacity=".17"/>
       <path d="M-23 0a23 23 0 0 1 14-21" stroke-opacity=".48"/>
-      <circle cx="23" r="1.9" fill="currentColor" opacity=".51" stroke="none"/>
+      <g class="satellite">
+        <circle cx="23" r="2" fill="currentColor" opacity=".6" stroke="none"/>
+      </g>
     </g>
   </defs>
   <path stroke="currentColor" opacity=".35" stroke-dasharray="1 4" d="M79 31h42m58 0h42m58 0h42M79 109h42m58 0h42m58 0h42"/>

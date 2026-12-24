@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="190" viewBox="0 0 400 190" role="img" aria-label="原创仓库 57 · 获得的星标 15 · 关注者 10 · 近一年贡献 449">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="190" viewBox="0 0 400 190" role="img" aria-label="原创仓库 57 · 获得的星标 15 · 关注者 10 · 近一年贡献 450">
   <style>
     svg { --paper:#fafbff; --ink:#15213b; --body:#3d4b64; --muted:#55657e; --line:#d5deeb;
           --accent:#92501d; --wash:#f5ad58; --tint:.13; --filigree:.38; --foil:#fff }
@@ -42,7 +42,7 @@
     <text y="22" class="label">关注者</text>
   </g>
   <g transform="translate(225 134)">
-    <text font-size="31" font-weight="650" letter-spacing="-1">449</text>
+    <text font-size="31" font-weight="650" letter-spacing="-1">450</text>
     <text y="22" class="label">近一年贡献</text>
   </g>
 </svg>
