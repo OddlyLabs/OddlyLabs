@@ -30,12 +30,12 @@
   <text x="24" y="41" font-size="16" font-weight="600">编程语言占比（按代码量）</text>
   <clipPath id="bar"><rect x="24" y="59" width="352" height="10" rx="5"/></clipPath>
   <g clip-path="url(#bar)">
-    <rect x="24.00" y="59" width="98.79" height="10" fill="#dea584"/>
-    <rect x="122.79" y="59" width="79.25" height="10" fill="#f1e05a"/>
-    <rect x="202.05" y="59" width="43.09" height="10" fill="#00ADD8"/>
-    <rect x="245.14" y="59" width="30.06" height="10" fill="#3178c6"/>
-    <rect x="275.19" y="59" width="23.93" height="10" fill="#e34c26"/>
-    <rect x="299.12" y="59" width="76.88" height="10" fill="#75819b"/>
+    <rect x="24.00" y="59" width="98.75" height="10" fill="#dea584"/>
+    <rect x="122.75" y="59" width="79.21" height="10" fill="#f1e05a"/>
+    <rect x="201.96" y="59" width="43.07" height="10" fill="#00ADD8"/>
+    <rect x="245.02" y="59" width="30.04" height="10" fill="#3178c6"/>
+    <rect x="275.07" y="59" width="23.91" height="10" fill="#e34c26"/>
+    <rect x="298.98" y="59" width="77.02" height="10" fill="#75819b"/>
   </g>
   <g transform="translate(24 100)">
     <circle cx="5" cy="-4.5" r="4.8" fill="#dea584"/>
@@ -65,6 +65,6 @@
   <g transform="translate(216 158)">
     <circle cx="5" cy="-4.5" r="4.8" fill="#75819b"/>
     <text x="18" font-size="13.5">其他</text>
-    <text x="160" text-anchor="end" class="number label">21.8%</text>
+    <text x="160" text-anchor="end" class="number label">21.9%</text>
   </g>
 </svg>
