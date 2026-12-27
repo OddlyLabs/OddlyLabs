@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="385" viewBox="0 0 1200 385" role="img" aria-labelledby="title desc">
+  <title id="title">OddlyLabs · Local-first tools</title>
+  <desc id="desc">The cat watches a star travel along its orbit as Earth turns into sunlight.</desc>
+  <style>
+    .opening { opacity:0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .opening { animation: open 1.96s ease-in-out both }
+      .seal { animation: settle 1.74s cubic-bezier(.33,0,.2,1) both }
+      .orbit { animation: trace 1.45s cubic-bezier(.33,.05,.22,1) both }
+      .satellite { animation: arc 1.45s cubic-bezier(.33,.05,.22,1) both }
+      .light { animation: rise 1.96s ease-in-out both }
+      @keyframes open { 0%,56% { opacity:1 } 100% { opacity:0 } }
+      @keyframes settle {
+        0% { transform:translate(600px,198px) scale(.86) }
+        38%,61% { transform:translate(600px,192px) scale(1) }
+        100% { transform:translate(600px,192px) scale(1.08); opacity:0 }
+      }
+      @keyframes trace { from { stroke-dashoffset:100 } to { stroke-dashoffset:0 } }
+      @keyframes arc { from { transform:rotate(-128deg) } to { transform:rotate(232deg) } }
+      @keyframes rise { 0%,43% { opacity:.02 } 68% {opacity:.9} 100% { opacity:0 } }
+    }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="385" rx="22"/></clipPath>
+    <clipPath id="badge"><rect width="375" height="375" rx="86"/></clipPath>
+    <radialGradient id="dusk"><stop stop-color="#183353"/><stop offset=".46" stop-color="#0d1932"/><stop offset="1" stop-color="#050919"/></radialGradient>
+    <radialGradient id="halo"><stop stop-color="#fff5d4" stop-opacity=".87"/><stop offset=".15" stop-color="#ffd096" stop-opacity=".36"/><stop offset="1" stop-color="#ffc598" stop-opacity="0"/></radialGradient>
+    <path id="star" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13"/>
+    <pattern id="field" width="337" height="267" patternUnits="userSpaceOnUse" fill="#dbe7ff">
+      <circle cx="24" cy="55" r=".9"/><circle cx="123" cy="32" r=".72"/><circle cx="265" cy="99" r=".58"/>
+      <circle cx="103" cy="179" r=".7"/><circle cx="243" cy="215" r="1"/><circle cx="144" cy="204" r=".7"/>
+      <circle cx="290" cy="163" r=".58"/><circle cx="85" cy="91" r="1.23"/><circle cx="219" cy="52" r=".78"/>
+      <circle cx="50" cy="217" r=".69"/><circle cx="148" cy="148" r=".8"/><circle cx="194" cy="234" r=".56"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#frame)">
+    <image width="1200" height="385" href="earth.webp"/>
+    <g class="opening">
+      <rect width="1200" height="385" fill="url(#dusk)"/>
+      <rect width="1200" height="385" fill="url(#field)" opacity=".58"/>
+      <g stroke="#a4c8ff" fill="none">
+        <rect x="13" y="13" width="1174" height="359" rx="14" opacity=".3"/>
+        <g transform="translate(600 192) rotate(-16)" opacity=".21">
+          <ellipse rx="465" ry="91"/><ellipse rx="434" ry="82" stroke-dasharray="2 7"/>
+          <ellipse rx="563" ry="160" opacity=".5"/>
+        </g>
+        <circle cx="600" cy="192" r="128" opacity=".23" stroke-dasharray="1 6" stroke-width="4"/>
+        <circle cx="600" cy="192" r="118" opacity=".35"/>
+      </g>
+      <g transform="translate(600 192)" fill="#ffe5af">
+        <circle class="orbit" r="118" pathLength="100" stroke-dasharray="100" stroke="#ffda98" stroke-width="2" fill="none" transform="rotate(-128)"/>
+        <g class="satellite"><circle cx="118" r="36" fill="url(#halo)"/><use href="#star" x="118"/></g>
+        <use href="#star" transform="translate(-331 64) scale(.68)"/><use href="#star" transform="translate(381 -140) scale(.5)"/>
+      </g>
+      <g class="seal">
+        <g transform="scale(.368) translate(-187.5 -187.5)" clip-path="url(#badge)">
+          <!-- cat -->
+          <g transform="translate(271 82) rotate(-26)" fill="#050505">
+            <circle r="37"/><ellipse rx="69" ry="16" stroke="#050505" stroke-width="10" fill="none"/>
+            <path d="M-36 10Q0 22 36 10" fill="none" stroke="#ffde59" stroke-width="7"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g class="opening"><g class="light" transform="translate(800 96)"><circle r="100" fill="url(#halo)"/><ellipse rx="332" ry="3" fill="url(#halo)"/></g></g>
+  </g>
+</svg>

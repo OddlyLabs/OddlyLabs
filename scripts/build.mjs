@@ -1,16 +1,20 @@
 // Generates the self-hosted SVGs used by the profile README:
 //   assets/header.svg                 reduced-motion banner (offline)
+//   assets/orbit.svg                  opening sequence and looping Earth
+//   assets/black-hole.svg             gravitationally lensed footer (offline)
 //   assets/cards/<repo>[.zh].svg      featured project cards
 //   assets/overview[.zh].svg          stats
 //   assets/languages[.zh].svg         language breakdown
-// The animated WebPs are rendered offline and served directly by the READMEs.
+// The banner embeds the offline-rendered Earth sequence.
 // Earth maps: https://threejs.org/examples/textures/planets/ (atmosphere, lights, specular)
 // and https://github.com/turban/webgl-earth/blob/master/images/fair_clouds_4k.png.
 // Usage: GITHUB_TOKEN=... node scripts/build.mjs   (token is required for GraphQL)
+// Footer only: node scripts/build.mjs --black-hole
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { blackHoleSvg } from "./art/black-hole.mjs";
 
 // Follows the account automatically in Actions, so a future rename needs no edit here.
 const LOGIN = process.env.GITHUB_REPOSITORY_OWNER || "OddlyLabs";
@@ -18,7 +22,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ASSETS = join(ROOT, "assets");
 
 // Keep in sync with the card grid in README.md / README.en.md.
-const FEATURED = [
+export const FEATURED = [
   {
     repo: "FreeBuff2API", group: "ai", icon: "gateway",
     zh: ["本地 FreeBuff 网关，兼容 OpenAI", "和 Anthropic，支持 Windows 一键启动"],
@@ -109,6 +113,13 @@ const PALETTES = {
   web:     { light: "#a03958", dark: "#ffacc0", wash: "#ef86a6" },
 };
 
+const GROUP_LABELS = {
+  ai: { zh: "AI 智能体工具链", en: "AI AGENT TOOLS" },
+  desktop: { zh: "原生桌面与设计系统", en: "DESKTOP & DESIGN" },
+  device: { zh: "Android 与 Linux 小工具", en: "ANDROID & LINUX" },
+  web: { zh: "Web 与效率工具", en: "WEB & PRODUCTIVITY" },
+};
+
 const ICONS = {
   gateway: "M4 6h13m-4-4 4 4-4 4M20 18H7m4-4-4 4 4 4M3 11v3m18-4v3",
   pulse: "M2 12h5l3-8 4 16 3-8h5M4.7 7A9 9 0 0 1 18 5m1.3 12A9 9 0 0 1 6 19",
@@ -139,6 +150,19 @@ async function headerSvg() {
   return template.replace('href="horizon.webp"', `href="data:image/webp;base64,${horizon}"`);
 }
 
+async function orbitSvg() {
+  const art = join(ROOT, "scripts/art");
+  const cat = await readFile(join(art, "catmark.svg"), "utf8");
+  const catArtwork = cat.match(/<svg[^>]*>([\s\S]+)<\/svg>/)?.[1].trim();
+  if (!catArtwork) throw new Error("Missing cat artwork in scripts/art/catmark.svg");
+
+  const intro = await readFile(join(art, "orbit.svg"), "utf8");
+  const earth = await readFile(join(ASSETS, "earth.webp"), "base64");
+  return intro
+    .replace("<!-- cat -->", catArtwork)
+    .replace("earth.webp", "data:image/webp;base64," + earth);
+}
+
 function theme(palette) {
   return `<style>
     svg { --paper:#fafbff; --ink:#15213b; --body:#3d4b64; --muted:#55657e; --line:#d5deeb;
@@ -166,90 +190,96 @@ function theme(palette) {
 const STAR = "M8 1.5 10 5.7 14.8 6.4 11.4 9.7 12.2 14.5 8 12.2 3.8 14.5 4.6 9.7 1.2 6.4 6 5.7Z";
 const SPARK = "M0-9Q.8-.8 8 0Q.8.8 0 9Q-.8.8-8 0Q-.8-.8 0-9";
 
-// Engraved line work fades out before it reaches the copy.
+// A restrained set of contour lines keeps the right side atmospheric without
+// competing with the project name and description.
 function engraving(group) {
   const paths = [];
-  for (let i = 0; i < 19; i++) {
+  for (let i = 0; i < 9; i++) {
     switch (group) {
       case "ai":
-        paths.push(`<ellipse cx="385" cy="154" rx="${54 + i * 4}" ry="${16 + i * 2.55}" transform="rotate(${-48 + i * 1.4} 385 154)"/>`);
+        paths.push(`<ellipse cx="430" cy="174" rx="${82 + i * 13}" ry="${22 + i * 4}" transform="rotate(${-38 + i * 2} 430 174)"/>`);
         break;
       case "desktop":
-        paths.push(`<path d="M214 ${140 + i * 2}C295 ${91 + i * 5} 337 ${214 - i * 3} 440 ${52 + i * 5}"/>`);
+        paths.push(`<path d="M260 ${168 - i * 3}C340 ${92 + i * 3} 406 ${198 - i * 5} 516 ${60 + i * 6}"/>`);
         break;
       case "device":
-        paths.push(`<ellipse cx="${362 + i * 2}" cy="161" rx="${34 + i * 4.6}" ry="${85 - i * 2.8}" transform="rotate(${i * 4 - 69} 381 155)"/>`);
+        paths.push(`<ellipse cx="${438 + i * 3}" cy="102" rx="${34 + i * 7}" ry="${112 - i * 5}" transform="rotate(${i * 4 - 64} 438 102)"/>`);
         break;
       case "web":
-        paths.push(`<path d="M215 ${116 + i * 2}C351 ${239 - 4 * i} ${327 + 3 * i} 32 442 ${109 + 4 * i}"/>`);
+        paths.push(`<path d="M252 ${136 + i * 3}C336 ${214 - 5 * i} ${410 + 3 * i} 40 520 ${112 + 3 * i}"/>`);
         break;
     }
   }
   return paths.join("\n      ");
 }
 
-function cardSvg(item, repo, lang) {
+export function cardSvg(item, repo, lang) {
   const palette = PALETTES[item.group];
   const language = repo.primaryLanguage ?? { name: "Markdown", color: "#8b949e" };
   const lines = item[lang];
-  const firstLine = lines.length === 1 ? 91 : 79;
+  const firstLine = lines.length === 1 ? 105 : 91;
   const description = lines.map((line, index) =>
-    `<text x="23" y="${firstLine + index * 23}" class="description">${esc(line)}</text>`
+    `<text x="28" y="${firstLine + index * 23}" class="description">${esc(line)}</text>`
   ).join("\n    ");
   const title = esc(item.repo);
   const summary = esc(lines.join(lang === "zh" ? "" : " "));
   const stars = repo.stargazerCount.toLocaleString("en-US");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="158" viewBox="0 0 400 158" role="img" aria-labelledby="title">
+  const starLabel = lang === "zh" ? "星标" : "stars";
+  const groupLabel = esc(GROUP_LABELS[item.group][lang]);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="190" viewBox="0 0 520 190" role="img" aria-labelledby="title">
   <title id="title">${title} · ${summary} · ${esc(language.name)} · ★ ${stars}</title>
-  ${theme(palette)}
+  ${theme(palette).replace(".description { fill:var(--body); font-size:15px }", ".description { fill:var(--body); font-size:15.5px } .eyebrow { fill:var(--muted); font-size:10.5px; font-weight:650; letter-spacing:1.35px } .project { fill:var(--ink); font-size:23px; font-weight:680; letter-spacing:-.55px }")}
   <defs>
-    <clipPath id="edge"><rect x="2.5" y="2.5" width="395" height="153" rx="15"/></clipPath>
-    <linearGradient id="tint" x2="1" y2=".3">
-      <stop stop-color="var(--wash)" stop-opacity=".46"/>
+    <clipPath id="edge"><rect x="2.5" y="2.5" width="515" height="185" rx="18"/></clipPath>
+    <linearGradient id="tint" x2="1" y2=".2">
+      <stop stop-color="var(--wash)" stop-opacity=".28"/>
       <stop offset=".48" stop-color="var(--wash)" stop-opacity="0"/>
-      <stop offset="1" stop-color="var(--wash)"/>
+      <stop offset="1" stop-color="var(--wash)" stop-opacity=".14"/>
     </linearGradient>
-    <linearGradient id="etch" x1="222" y1="119" x2="402" y2="152" gradientUnits="userSpaceOnUse">
+    <linearGradient id="etch" x1="278" y1="108" x2="520" y2="160" gradientUnits="userSpaceOnUse">
       <stop stop-color="var(--accent)" stop-opacity="0"/>
-      <stop offset=".58" stop-color="var(--accent)" stop-opacity=".35"/>
-      <stop offset="1" stop-color="var(--accent)"/>
+      <stop offset=".52" stop-color="var(--accent)" stop-opacity=".2"/>
+      <stop offset="1" stop-color="var(--accent)" stop-opacity=".7"/>
     </linearGradient>
     <linearGradient id="enamel" x2=".7" y2="1">
       <stop stop-color="var(--foil)"/>
       <stop offset="1" stop-color="var(--wash)" stop-opacity=".24"/>
     </linearGradient>
-    <pattern id="dust" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".76" fill="var(--accent)"/></pattern>
-    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+    <radialGradient id="orb" cx="68%" cy="47%" r="62%">
+      <stop stop-color="var(--wash)" stop-opacity=".26"/>
+      <stop offset=".56" stop-color="var(--wash)" stop-opacity=".08"/>
+      <stop offset="1" stop-color="var(--wash)" stop-opacity="0"/>
     </linearGradient>
-    <mask id="veil"><rect x="230" width="170" height="154" fill="url(#fade)"/></mask>
+    <filter id="orbBlur"><feGaussianBlur stdDeviation="16"/></filter>
   </defs>
   <g clip-path="url(#edge)">
-    <rect width="400" height="158" fill="var(--paper)"/>
-    <rect width="400" height="158" fill="url(#tint)" opacity="var(--tint)"/>
-    <rect x="230" width="170" height="154" fill="url(#dust)" opacity=".15" mask="url(#veil)"/>
-    <g fill="none" stroke="url(#etch)" stroke-width=".8" opacity="var(--filigree)">
+    <rect width="520" height="190" fill="var(--paper)"/>
+    <rect width="520" height="190" fill="url(#tint)" opacity="var(--tint)"/>
+    <ellipse cx="438" cy="90" rx="156" ry="104" fill="url(#orb)" filter="url(#orbBlur)"/>
+    <g fill="none" stroke="url(#etch)" stroke-width=".9" opacity="var(--filigree)">
       ${engraving(item.group)}
     </g>
-    <g fill="var(--accent)">
-      <path d="${SPARK}" transform="translate(350 127) scale(.86)"/>
-      <path d="${SPARK}" transform="translate(372 113) scale(.43)"/>
-      <circle cx="323" cy="136" r="1.55"/>
+    <g fill="none" stroke="var(--accent)" stroke-linecap="round" opacity=".68">
+      <path d="M390 28h74" stroke-width="1.4"/>
+      <path d="M390 28h20" stroke-width="3.5"/>
+      <circle cx="480" cy="28" r="2.2" fill="var(--accent)" stroke="none"/>
     </g>
-    <g transform="translate(22 21)">
-      <rect width="36" height="36" rx="11" fill="url(#enamel)" stroke="var(--accent)" stroke-opacity=".32"/>
-      <path d="${ICONS[item.icon]}" transform="translate(7.2 7.2) scale(.9)" fill="none" stroke="var(--accent)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(28 22)">
+      <rect width="44" height="44" rx="14" fill="url(#enamel)" stroke="var(--accent)" stroke-opacity=".35"/>
+      <path d="${ICONS[item.icon]}" transform="translate(8.7 8.7) scale(1.06)" fill="none" stroke="var(--accent)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <text class="project" x="70" y="45" font-size="18.5" font-weight="650" letter-spacing="-.42">${title}</text>
-    <path d="M365 44l11-11m-10 0h10v10" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="eyebrow" x="88" y="31">${groupLabel}</text>
+    <text class="project" x="88" y="58">${title}</text>
+    <path d="M475 53l13-13m-12 0h12v12" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     ${description}
-    <circle cx="28" cy="130" r="5" fill="${language.color ?? "#8b949e"}" stroke="var(--body)" stroke-opacity=".2"/>
-    <text x="40" y="134.5" class="label">${esc(language.name)}</text>
-    <path d="M122 124v12" stroke="var(--line)"/>
-    <path d="${STAR}" transform="translate(137 122)" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="1.35" stroke-linejoin="round"/>
-    <text x="159" y="134.5" class="label number">${stars}</text>
+    <path d="M28 151H492" stroke="var(--line)"/>
+    <circle cx="30" cy="170" r="5" fill="${language.color ?? "#8b949e"}" stroke="var(--body)" stroke-opacity=".2"/>
+    <text x="43" y="174.5" class="label">${esc(language.name)}</text>
+    <path d="M151 164v12" stroke="var(--line)"/>
+    <path d="${STAR}" transform="translate(169 162)" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="1.35" stroke-linejoin="round"/>
+    <text x="191" y="174.5" class="label number">${stars} ${starLabel}</text>
   </g>
-  <rect x="2.5" y="2.5" width="395" height="153" rx="15" fill="none" stroke="var(--line)"/>
+  <rect x="2.5" y="2.5" width="515" height="185" rx="18" fill="none" stroke="var(--line)"/>
 </svg>
 `;
 }
@@ -333,11 +363,15 @@ async function write(path, content) {
 }
 
 async function main() {
+  await write(join(ASSETS, "black-hole.svg"), blackHoleSvg());
+  if (process.argv.includes("--black-hole")) return;
+
   await write(join(ASSETS, "header.svg"), await headerSvg());
+  await write(join(ASSETS, "orbit.svg"), await orbitSvg());
 
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
-    console.warn("GITHUB_TOKEN not set: only the header was rebuilt.");
+    console.warn("GITHUB_TOKEN not set: only the headers and footer were rebuilt.");
     return;
   }
   const user = await fetchProfile(token);
@@ -375,10 +409,12 @@ async function main() {
     await write(join(ASSETS, `overview${suffix}`), overviewSvg(stats, lang));
     await write(join(ASSETS, `languages${suffix}`), languagesSvg(top, lang));
   }
-  console.log(`Built header, ${FEATURED.length} cards x2 and overview`, stats);
+  console.log(`Built headers, footer, ${FEATURED.length} cards x2 and overview`, stats);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

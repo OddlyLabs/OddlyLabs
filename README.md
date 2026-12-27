@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/header.svg" />
-    <img width="100%" src="./assets/earth.webp" alt="OddlyLabs · 本地优先的小工具 · 日出时分自转的地球" />
+    <img width="100%" src="./assets/orbit.svg" alt="OddlyLabs · 一只猫目送星星划过轨道，随后显现日出时分的地球" />
   </picture>
 </p>
 
@@ -64,10 +64,7 @@
 </p>
 
 <div align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/black-hole-still.webp" />
-    <img width="100%" src="./assets/black-hole.webp" alt="黑洞周围旋转的吸积盘，背面的光受引力弯曲，在黑洞上下形成弧光" />
-  </picture>
+  <img width="100%" src="./assets/black-hole.svg" alt="金白色吸积盘横穿黑洞的暗影，引力将背面的光弯成上下两道明亮的弧线" />
 
 <sub>项目卡片与统计数据每天由 GitHub Actions 自动更新</sub>
 
