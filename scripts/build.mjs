@@ -1,7 +1,7 @@
 // Generates the self-hosted SVGs used by the profile README:
 //   assets/header.svg                 reduced-motion banner (offline)
 //   assets/orbit.svg                  opening sequence and looping Earth
-//   assets/black-hole.svg             gravitationally lensed footer (offline)
+//   assets/black-hole.svg             alternate vector footer (offline)
 //   assets/cards/<repo>[.zh].svg      featured project cards
 //   assets/overview[.zh].svg          stats
 //   assets/languages[.zh].svg         language breakdown
@@ -9,7 +9,10 @@
 // Earth maps: https://threejs.org/examples/textures/planets/ (atmosphere, lights, specular)
 // and https://github.com/turban/webgl-earth/blob/master/images/fair_clouds_4k.png.
 // Usage: GITHUB_TOKEN=... node scripts/build.mjs   (token is required for GraphQL)
-// Footer only: node scripts/build.mjs --black-hole
+// Vector footer only: node scripts/build.mjs --black-hole
+// Rebuild the README animations offline (NumPy, OpenCV, Pillow):
+//   python scripts/art/earth-motion.py && node scripts/build.mjs
+//   python scripts/art/black-hole-render.py
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -157,10 +160,10 @@ async function orbitSvg() {
   if (!catArtwork) throw new Error("Missing cat artwork in scripts/art/catmark.svg");
 
   const intro = await readFile(join(art, "orbit.svg"), "utf8");
-  const earth = await readFile(join(ASSETS, "earth.webp"), "base64");
+  const earth = await readFile(join(ASSETS, "earth-smooth.webp"), "base64");
   return intro
     .replace("<!-- cat -->", catArtwork)
-    .replace("earth.webp", "data:image/webp;base64," + earth);
+    .replace("earth-smooth.webp", "data:image/webp;base64," + earth);
 }
 
 function theme(palette) {

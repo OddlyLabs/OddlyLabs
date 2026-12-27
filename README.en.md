@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/header.svg" />
-    <img width="100%" src="./assets/orbit.svg" alt="OddlyLabs · A cat watches a star trace its orbit before revealing Earth at sunrise" />
+    <img width="100%" src="./assets/orbit.svg" title="Rotating Earth · 50 FPS" alt="OddlyLabs · A cat watches a star trace its orbit before revealing Earth at sunrise" />
   </picture>
 </p>
 
@@ -64,7 +64,10 @@ I like turning everyday annoyances into small tools. That includes plumbing for 
 </p>
 
 <div align="center">
-  <img width="100%" src="./assets/black-hole.svg" alt="A white-gold accretion disk crosses a black hole’s shadow. Gravity bends its far side into two luminous arcs above and below." />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/black-hole-still.webp" />
+    <img width="100%" src="./assets/black-hole.webp" title="Accretion disk · 40 FPS" alt="A white-gold accretion disk crosses a black hole’s shadow. Gravity bends its far side into two luminous arcs above and below." />
+  </picture>
 
 <sub>Cards and stats are refreshed daily by GitHub Actions</sub>
 
