@@ -249,7 +249,7 @@ export function cardSvg(item, repo, lang) {
       <stop stop-color="var(--wash)" stop-opacity=".26"/>
       <stop offset=".56" stop-color="var(--wash)" stop-opacity=".08"/>
       <stop offset="1" stop-color="var(--wash)" stop-opacity="0"/>
-    </linearGradient>
+    </radialGradient>
     <filter id="orbBlur"><feGaussianBlur stdDeviation="16"/></filter>
   </defs>
   <g clip-path="url(#edge)">

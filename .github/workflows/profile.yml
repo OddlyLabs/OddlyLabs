@@ -27,6 +27,8 @@ jobs:
         run: node scripts/build.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Validate profile images
+        run: python3 scripts/check-assets.py
       - name: Commit changes
         run: |
           git add assets
