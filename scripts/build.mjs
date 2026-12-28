@@ -1,6 +1,6 @@
 // Generates the self-hosted SVGs used by the profile README:
 //   assets/header.svg                 reduced-motion banner (offline)
-//   assets/orbit.svg                  opening sequence and looping Earth
+//   assets/orbit-hd.svg, orbit.svg    opening and looping Earth (AVIF, WebP fallback)
 //   assets/black-hole.svg             alternate vector footer (offline)
 //   assets/cards/<repo>[.zh].svg      featured project cards
 //   assets/overview[.zh].svg          stats
@@ -10,8 +10,8 @@
 // and https://github.com/turban/webgl-earth/blob/master/images/fair_clouds_4k.png.
 // Usage: GITHUB_TOKEN=... node scripts/build.mjs   (token is required for GraphQL)
 // Vector footer only: node scripts/build.mjs --black-hole
-// Rebuild the README animations offline (NumPy, OpenCV, Pillow):
-//   python scripts/art/earth-motion.py && node scripts/build.mjs
+// Rebuild the README animations offline (NumPy, OpenCV, Pillow 12.3.0 with libaom):
+//   python scripts/art/earth-motion.py && node scripts/build.mjs --orbit
 //   python scripts/art/black-hole-render.py
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -153,17 +153,17 @@ async function headerSvg() {
   return template.replace('href="horizon.webp"', `href="data:image/webp;base64,${horizon}"`);
 }
 
-async function orbitSvg() {
+async function orbitSvg(file, format) {
   const art = join(ROOT, "scripts/art");
   const cat = await readFile(join(art, "catmark.svg"), "utf8");
   const catArtwork = cat.match(/<svg[^>]*>([\s\S]+)<\/svg>/)?.[1].trim();
   if (!catArtwork) throw new Error("Missing cat artwork in scripts/art/catmark.svg");
 
   const intro = await readFile(join(art, "orbit.svg"), "utf8");
-  const earth = await readFile(join(ASSETS, "earth-smooth.webp"), "base64");
+  const earth = await readFile(join(ASSETS, file), "base64");
   return intro
     .replace("<!-- cat -->", catArtwork)
-    .replace("earth-smooth.webp", "data:image/webp;base64," + earth);
+    .replace("earth-smooth.webp", "data:image/" + format + ";base64," + earth);
 }
 
 function theme(palette) {
@@ -366,11 +366,16 @@ async function write(path, content) {
 }
 
 async function main() {
+  if (!process.argv.includes("--black-hole")) {
+    await write(join(ASSETS, "orbit-hd.svg"), await orbitSvg("earth.avif", "avif"));
+    await write(join(ASSETS, "orbit.svg"), await orbitSvg("earth-smooth.webp", "webp"));
+  }
+  if (process.argv.includes("--orbit")) return;
+
   await write(join(ASSETS, "black-hole.svg"), blackHoleSvg());
   if (process.argv.includes("--black-hole")) return;
 
   await write(join(ASSETS, "header.svg"), await headerSvg());
-  await write(join(ASSETS, "orbit.svg"), await orbitSvg());
 
   const token = process.env.GITHUB_TOKEN;
   if (!token) {

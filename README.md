@@ -1,7 +1,8 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/header.svg" />
-    <img width="100%" src="./assets/orbit.svg" title="地球自转 · 50 FPS" alt="OddlyLabs · 一只猫目送星星划过轨道，随后显现日出时分的地球" />
+    <source type="image/avif" srcset="./assets/orbit-hd.svg" />
+    <img width="100%" src="./assets/orbit.svg" title="地球自转 · 60 FPS" alt="OddlyLabs · 一只猫目送星星划过轨道，随后显现日出时分的地球" />
   </picture>
 </p>
 
@@ -66,7 +67,8 @@
 <div align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/black-hole-still.webp" />
-    <img width="100%" src="./assets/black-hole.webp" title="黑洞吸积盘 · 40 FPS" alt="金白色吸积盘横穿黑洞的暗影，引力将背面的光弯成上下两道明亮的弧线" />
+    <source type="image/avif" srcset="./assets/black-hole.avif" />
+    <img width="100%" src="./assets/black-hole.webp" title="黑洞吸积盘 · 60 FPS" alt="金白色吸积盘横穿黑洞的暗影，引力将背面的光弯成上下两道明亮的弧线" />
   </picture>
 
 <sub>项目卡片与统计数据每天由 GitHub Actions 自动更新</sub>

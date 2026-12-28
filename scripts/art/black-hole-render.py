@@ -7,6 +7,7 @@ import cv2 as cv
 import numpy as np
 from PIL import Image
 
+from avif_loop import AvifLoop
 from webp_frames import WebPAnimation
 
 ASSETS = Path(__file__).resolve().parents[2] / "assets"
@@ -288,7 +289,6 @@ def encode(W, H, ss, count, ms, q):
     for i in range(count):
         im = frame(i / count)
         if i == 0:
-            im.save(ASSETS / "black-hole-still.webp", quality=97, method=6)
             stream.add(im, 0, 0, ms, q, True)
         else:
             im = im.crop(crop)
@@ -299,5 +299,28 @@ def encode(W, H, ss, count, ms, q):
     stream.save(ASSETS / "black-hole.webp")
 
 
+def render_hd():
+    # Keep the original 3240 x 1230 ray grid, with 2x supersampling per axis.
+    size = (1620, 615)
+    frame, _ = setup(*size, 2)
+    count = 7 * 60
+    movie = AvifLoop(size, count, 7000, quality=86)
+    for i in range(count):
+        image = frame(i / count)
+        if i == 0:
+            image.save(ASSETS / "black-hole-still.webp", quality=98, method=6)
+        movie.add(image)
+        if i % 60 == 0:
+            log("HD frame", i)
+    movie.save(ASSETS / "black-hole.avif")
+
+
 if __name__ == "__main__":
-    encode(1080, 410, 3, 280, 25, 78)
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--webp", action="store_true", help="Rebuild the legacy fallback")
+    if parser.parse_args().webp:
+        encode(1080, 410, 3, 280, 25, 78)
+    else:
+        render_hd()
