@@ -4,44 +4,48 @@
   <style>
     .opening { display:none }
     @media (prefers-reduced-motion: no-preference) {
-      .opening { display:inline }
-      .veil { animation: reveal 3s linear both }
-      .field { animation: fade-field 3s linear both }
-      .seal { transform-origin:600px 192px; animation: settle 3s both }
-      .orbit { animation: trace 3s linear both }
+      .opening {
+        display:inline;
+        --duration:3.36s;
+        --fade:cubic-bezier(.333,0,.667,1);
+        --arc:cubic-bezier(.33,.18,.66,.62);
+      }
+      .veil { animation:reveal var(--duration) var(--fade) both }
+      .field { animation:fade-field var(--duration) var(--fade) both }
+      .seal {
+        transform-origin:600px 192px;
+        animation:drift var(--duration) linear both, fade-cat var(--duration) var(--fade) both;
+      }
+      .orbit { animation:trace var(--duration) var(--arc) both }
       .flight {
         offset-path:path('M 527.35 99.02 A 118 118 0 1 1 503.34 124.32 C 548 59 690 34 800 96');
         offset-anchor:0px 0px;
         offset-rotate:0deg;
-        animation: fly 3s linear both;
+        animation:fly var(--duration) var(--arc) both, fade-star var(--duration) var(--fade) both;
       }
-      .flight use { animation: fade-star 3s linear both }
-      .sunrise { animation: glow 3s linear both }
-      @keyframes reveal {
-        0%,43% { opacity:1; animation-timing-function:cubic-bezier(.45,0,.2,1) }
-        81% { opacity:.11; animation-timing-function:ease-out }
-        100% { opacity:0 }
-      }
-      @keyframes fade-field { 0%,41% { opacity:1 } 68%,100% { opacity:0 } }
-      @keyframes settle {
-        0% { transform:translateY(4px) scale(.88); animation-timing-function:cubic-bezier(.18,.65,.24,1) }
-        25%,38% { transform:translateY(0) scale(1); opacity:1; animation-timing-function:cubic-bezier(.4,0,.32,1) }
-        64%,100% { transform:translateY(-3px) scale(1.045); opacity:0 }
+      .sunrise { animation:glow var(--duration) var(--fade) both }
+      @keyframes reveal { 0%,33% { opacity:1 } 86%,100% { opacity:0 } }
+      @keyframes fade-field { 0%,38% { opacity:1 } 71%,100% { opacity:0 } }
+      @keyframes fade-cat { 0%,27% { opacity:1 } 56%,100% { opacity:0 } }
+      @keyframes drift {
+        0% { transform:translateY(4px) scale(.90); animation-timing-function:cubic-bezier(.24,.47,.62,.72) }
+        56%,100% { transform:translateY(-3px) scale(1.065) }
       }
       @keyframes trace {
-        0% { stroke-dashoffset:100; animation-timing-function:cubic-bezier(.26,.12,.59,.68) }
-        56%,100% { stroke-dashoffset:0 }
+        0% { stroke-dashoffset:100 }
+        54%,100% { stroke-dashoffset:0 }
       }
-      /* The arc spans 706.48 of 1027.86 units. Match its exit speed to the flight. */
+      /* At 54%, match the speed on both sides of the tangent:
+         706.4 / 54 * (.38 / .34) ≈ 321.4 / 30 * (.492 / .36). */
       @keyframes fly {
-        0% { offset-distance:0%; animation-timing-function:cubic-bezier(.26,.12,.59,.68) }
-        56% { offset-distance:68.733%; animation-timing-function:cubic-bezier(.24,.184,.46,1) }
-        81%,100% { offset-distance:100% }
+        0% { offset-distance:0% }
+        54% { offset-distance:68.731%; animation-timing-function:cubic-bezier(.36,.492,.77,1) }
+        84%,100% { offset-distance:100% }
       }
-      @keyframes fade-star { 0%,71% { opacity:1 } 84%,100% { opacity:0 } }
+      @keyframes fade-star { 0%,69% { opacity:1 } 84%,100% { opacity:0 } }
       @keyframes glow {
-        0%,72% { opacity:0; animation-timing-function:ease-in }
-        81% { opacity:.74; animation-timing-function:ease-out }
+        0%,69% { opacity:0 }
+        84% { opacity:.56 }
         100% { opacity:0 }
       }
     }
