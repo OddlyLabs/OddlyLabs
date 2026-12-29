@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="190" viewBox="0 0 520 190" role="img" aria-labelledby="title">
-  <title id="title">FreeBuff2API · 本地 FreeBuff 网关，兼容 OpenAI和 Anthropic，支持 Windows 一键启动 · JavaScript · ★ 4</title>
+  <title id="title">FreeBuff2API · 本地 FreeBuff 网关，兼容 OpenAI和 Anthropic，支持 Windows 一键启动 · JavaScript · ★ 5</title>
   <style>
     svg { --paper:#fafbff; --ink:#15213b; --body:#3d4b64; --muted:#55657e; --line:#d5deeb;
           --accent:#92501d; --wash:#f5ad58; --tint:.13; --filigree:.38; --foil:#fff }
@@ -78,7 +78,7 @@
     <text x="43" y="174.5" class="label">JavaScript</text>
     <path d="M151 164v12" stroke="var(--line)"/>
     <path d="M8 1.5 10 5.7 14.8 6.4 11.4 9.7 12.2 14.5 8 12.2 3.8 14.5 4.6 9.7 1.2 6.4 6 5.7Z" transform="translate(169 162)" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="1.35" stroke-linejoin="round"/>
-    <text x="191" y="174.5" class="label number">4 星标</text>
+    <text x="191" y="174.5" class="label number">5 星标</text>
   </g>
   <rect x="2.5" y="2.5" width="515" height="185" rx="18" fill="none" stroke="var(--line)"/>
 </svg>
